@@ -1,3 +1,23 @@
+## English summary
+
+**CMS REST API** built with Laravel 13 and SQLite as a **modular monolith**, using the Repository pattern and Laravel Actions. It exposes CRUD endpoints for users, categories and articles, with token-based authentication (Laravel Sanctum) and user roles (admin, editor).
+
+### Architecture overview
+
+```
+app/Modules/
+  IAM/        users and authentication: Actions, Contracts, DataObjects, Models, Repositories, Routes, Providers, tests
+  Content/    categories and articles: Actions, Contracts, DataObjects, Models, Repositories, Routes, Providers, tests
+```
+
+- Each module owns its Actions (one per use case), repository contracts and implementations, DTOs, models, routes and service provider.
+- Authentication uses Laravel Sanctum bearer tokens (`POST /api/auth/login`).
+- Tests are written with Pest (`php vendor/bin/pest`).
+
+*The original documentation (setup, credentials, endpoints) continues below in Spanish.*
+
+---
+
 # CMS API
 
 Laravel 13 + SQLite. Monolito modular con Repository Pattern y Laravel Actions.
